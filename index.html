@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500&family=Sacramento&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: #1b1029;
+  position: relative;
+  font-family: 'Quicksand', cursive;
+}
+
+/* VIGNETTE + CSS NOISE */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 60%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Overlay subtle animated noise using CSS gradients */
+body::before {
+  content:"";
+  position: fixed;
+  inset: 0;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 2px),
+                    repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 2px);
+  pointer-events: none;
+  z-index: 6;
+  animation: noiseAnim 2s infinite;
+}
+
+@keyframes noiseAnim {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(-1px,1px); }
+  50% { transform: translate(1px,-1px); }
+  75% { transform: translate(-1px,-1px); }
+  100% { transform: translate(0,0); }
+}
+
+/* SLIDER */
+.slider {
+  display: flex;
+  width: 500vw;
+  height: 100vh;
+  transition: transform 1.4s cubic-bezier(.77,0,.18,1);
+}
+
+.slide {
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background: radial-gradient(circle at 30% 30%, #4b2d73, #241137);
+}
+
+/* FINAL DARKER SLIDE */
+.slide5 {
+  background: radial-gradient(circle at center, #2a1240, #12091c);
+  animation: slowZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom {
+  from { background-size: 100% 100%; }
+  to { background-size: 110% 110%; }
+}
+
+/* GLASS CARD */
+.content {
+  width: 80%;
+  max-width: 750px;
+  padding: 50px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+  color: white;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1.5s ease;
+  box-shadow: 0 0 40px rgba(140, 80, 255, 0.2);
+}
+
+.content.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h1 {
+  margin-bottom: 30px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+p {
+  line-height: 1.9;
+  font-weight: 300;
+  font-size: 18px;
+}
+
+/* NAV */
+.nav {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.nav button {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 8px 15px;
+  border-radius: 20px;
+  margin: 0 8px;
+  color: white;
+  cursor: pointer;
+}
+
+/* PETALS */
+.petal {
+  position: absolute;
+  width: 8px;
+  height: 14px;
+  background: linear-gradient(145deg, #c77dff, #9d4edd);
+  border-radius: 50%;
+  opacity: 0.5;
+  pointer-events: none;
+  animation: fall linear forwards;
+  will-change: transform;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(720deg); }
+}
+
+/* EMBERS */
+.ember {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: radial-gradient(circle, #ffcc70 0%, #ff6a00 70%, transparent 90%);
+  border-radius: 50%;
+  animation: rise linear forwards, pulse 2s infinite alternate;
+  will-change: transform;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+@keyframes pulse {
+  from { filter: blur(0px); }
+  to { filter: blur(3px); }
+}
+
+/* FINAL LINE */
+.final-line {
+  margin-top: 40px;
+  opacity: 0;
+  transition: opacity 4s ease;
+  font-style: italic;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(255,120,0,0.8);
+}
+</style>
+</head>
+
+<body>
+
+<div class="slider" id="slider">
+
+  <!-- Slide 1 -->
+  <div class="slide">
+    <div class="content active">
+      <h1>Two Years</h1>
+      <p>
+        Two years of ordinary days,  
+        yet every day became extraordinary  
+        because you were in it.<br><br>
+        I learned the rhythm of your laughter,  
+        the weight of your silences,  
+        the way your presence filled a room  
+        even when you didn’t speak.<br><br>
+        Thank you for being the constant in my life.
+      </p>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <div class="content">
+      <h1>The Shift</h1>
+      <p>
+        Somewhere, without notice,  
+        the way I looked at you changed.<br><br>
+        Your auburn eyes, like winter embers breathing warmth into the coldest moments.<br>
+        Your curls, soft yet untamable,  
+        tangling me deeper into a gravity I couldn’t resist.<br><br> 
+        I realized I wanted you. For once I wanted to be selfish.  
+        And wanted that warmth, I wanted your embers all to myself.  
+      </p>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <div class="content">
+      <h1>14th November 2025</h1>
+      <p>
+        That night, nothing grand happened.  
+        Everyone went about their days as usual.<br><br>
+        But for us, there came about a quiet certainty that our worlds had shifted.  
+        From inseperable friends who understood each other  
+        to two people tethered together  
+        by something akin the red thread, invisible, yet infinite.<br><br>
+        A secret etched softly into memory,  
+        like embers only we could hold.  
+      </p>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide">
+    <div class="content">
+      <h1>Since Then</h1>
+      <p>
+        Since then, the world feels warmer.  
+        Even silence carries a weight of comfort.<br><br>
+        Your laughter, a tide I never want to leave.<br>
+        Your gaze, a fire I can’t walk away from.<br>
+        Your presence, a home I never knew I needed.<br><br>
+        And every day, I discover new layers of you to admire.  
+        Each glance, each word, each smile pulls me in further, endlessly.
+      </p>
+    </div>
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide slide5">
+    <div class="content">
+      <h1>My Valentine</h1>
+      <p>
+        Not because of dates.  
+        Not because of seasons.<br><br>
+        Some things are inevitable.  
+        After two years of being my closest, 
+        and one November evening that changed everything,  
+        I am glad that our hearts beat the same rhythm.<br><br>
+        I am grateful our souls sing the same tune.
+        Every ember in me burns for you.  
+        Every quiet thought, every stolen smile,  
+        every memory fuels a fire that refuses to fade.
+      </p>
+
+      <p id="finalLine" class="final-line">
+        Because this ember will keep burning like an autumn wildfire. Happy Valentine's baby. I love you more.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="nav">
+  <button onclick="prev()">◀</button>
+  <button onclick="next()">▶</button>
+</div>
+
+<script>
+let currentSlide = 0;
+const slider = document.getElementById("slider");
+const contents = document.querySelectorAll(".content");
+
+let petalInterval = setInterval(createPetal, 600);
+let emberInterval;
+
+// SLIDE UPDATE
+function updateSlide() {
+  slider.style.transform = `translateX(-${currentSlide * 100}vw)`;
+  contents.forEach(c => c.classList.remove("active"));
+  contents[currentSlide].classList.add("active");
+
+  const final = document.getElementById("finalLine");
+  if (final) final.style.opacity = "0";
+
+  clearInterval(emberInterval);
+
+  if (currentSlide === 4) {
+    clearInterval(petalInterval);
+
+    setTimeout(() => {
+      final.style.opacity = "1";
+    }, 2000);
+
+    emberInterval = setInterval(createEmber, 200);
+  } else {
+    petalInterval = setInterval(createPetal, 600);
+  }
+}
+
+// NAV
+function next(){ if(currentSlide<4){ currentSlide++; updateSlide(); }}
+function prev(){ if(currentSlide>0){ currentSlide--; updateSlide(); }}
+document.addEventListener("keydown", function(e){ if(e.key==="ArrowRight") next(); if(e.key==="ArrowLeft") prev(); });
+
+// CREATE PETALS
+function createPetal(){
+  const p=document.createElement("div");
+  p.className="petal";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=6+Math.random()*6+"s";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),12000);
+}
+
+// CREATE EMBERS
+function createEmber(){
+  const e=document.createElement("div");
+  e.className="ember";
+  e.style.left=Math.random()*100+"vw";
+  e.style.bottom="0px";
+  e.style.animationDuration=4+Math.random()*5+"s";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),9000);
+}
+
+// PARALLAX EFFECT
+let mouseX = 0, mouseY = 0;
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX / window.innerWidth - 0.5;
+  mouseY = e.clientY / window.innerHeight - 0.5;
+});
+
+function parallax(){
+  const petals = document.querySelectorAll('.petal');
+  const embers = document.querySelectorAll('.ember');
+
+  petals.forEach((p, i)=>{
+    const offsetX = mouseX * 10 * ((i % 5)+1);
+    const offsetY = mouseY * 10 * ((i % 3)+1);
+    p.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+  });
+
+  embers.forEach((e, i)=>{
+    const offsetX = mouseX * 8 * ((i % 4)+1);
+    const offsetY = mouseY * 8 * ((i % 2)+1);
+    e.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+  });
+
+  requestAnimationFrame(parallax);
+}
+
+parallax();
+</script>
+
+</body>
+</html>
